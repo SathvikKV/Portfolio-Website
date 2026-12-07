@@ -43,8 +43,8 @@ export default async function ProjectPage({ params }: Params) {
         <article>
           <header className="container">
             <div className="flex items-center justify-between border-b border-rule pb-4">
-              <Link href="/#work" className="label link-draw hover:text-ink">
-                ← Index of work
+              <Link href="/#highlights" className="label link-draw hover:text-ink">
+                ← Back to the reel
               </Link>
               <span className="label">
                 No. {String(index + 1).padStart(2, "0")} / {String(projects.length).padStart(2, "0")}

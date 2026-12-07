@@ -7,48 +7,50 @@ import { getLenis } from "./smooth-scroll";
 
 export default function Footer() {
   return (
-    <footer className="border-t border-paper/10 bg-pine-deep text-paper">
+    <footer className="border-t border-rule bg-paper-2 text-ink">
       <div className="container">
-        <div className="grid gap-10 border-t border-paper/15 py-14 md:grid-cols-12 md:gap-8">
+        <div className="grid gap-10 py-14 md:grid-cols-12 md:gap-8">
           <div className="md:col-span-5">
-            <p className="font-display text-3xl font-normal tracking-tight">{profile.name}</p>
-            <p className="mt-2 max-w-xs text-[14px] leading-relaxed text-paper/50">
+            <p className="display text-[40px] leading-[0.95] text-ink">
+              {profile.firstName} <span className="hl">Vadavatha</span>
+            </p>
+            <p className="mt-3 max-w-xs text-[14px] leading-relaxed text-ink-2">
               {profile.role}. Data platforms, applied ML and agentic AI.
             </p>
           </div>
           <nav className="md:col-span-3" aria-label="Footer">
-            <p className="label mb-4 text-paper/40">Index</p>
+            <p className="label mb-4">Index</p>
             <ul className="space-y-2 text-[14px]">
               {sections.map((s) => (
                 <li key={s.id}>
-                  <Link href={`/#${s.id}`} className="link-draw text-paper/75 hover:text-paper">
+                  <Link href={`/#${s.id}`} className="link-draw text-ink-2 hover:text-ink">
                     {s.label}
                   </Link>
                 </li>
               ))}
               <li>
-                <Link href="/blog" className="link-draw text-paper/75 hover:text-paper">
+                <Link href="/blog" className="link-draw text-ink-2 hover:text-ink">
                   Writing
                 </Link>
               </li>
             </ul>
           </nav>
           <div className="md:col-span-4">
-            <p className="label mb-4 text-paper/40">Colophon</p>
-            <p className="text-[14px] leading-relaxed text-paper/60">
-              Set in Fraunces, Instrument Sans and IBM Plex Mono. The contour map at the top is drawn live from simplex noise.
-              Built with Next.js and Framer Motion.
+            <p className="label mb-4">Colophon</p>
+            <p className="text-[14px] leading-relaxed text-ink-2">
+              Set in Fraunces, Instrument Sans and IBM Plex Mono, on espresso, clay and bone. Built with Next.js and
+              Framer Motion. Every number on this page comes from shipped work.
             </p>
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-3 border-t border-paper/15 py-6 text-[12px] text-paper/45 sm:flex-row sm:items-center">
+        <div className="flex flex-col justify-between gap-3 border-t border-rule py-6 text-[12px] text-ink-3 sm:flex-row sm:items-center">
           <span>
             © {new Date().getFullYear()} {profile.name}
           </span>
           <BostonTime />
           <button
             onClick={() => (getLenis() ? getLenis()!.scrollTo(0) : window.scrollTo({ top: 0, behavior: "smooth" }))}
-            className="link-draw self-start text-paper/70 hover:text-paper sm:self-auto"
+            className="link-draw self-start text-ink-2 hover:text-ink sm:self-auto"
           >
             Back to top ↑
           </button>

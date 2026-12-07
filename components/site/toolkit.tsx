@@ -1,74 +1,34 @@
-"use client";
-
 import { skillGroups } from "@/lib/profile";
 import { Reveal, SectionHead } from "./reveal";
-
-const marqueeWords = [
-  "Python",
-  "Spark",
-  "Snowflake",
-  "LangGraph",
-  "Databricks",
-  "Kafka",
-  "PyTorch",
-  "Terraform",
-  "Airflow",
-  "FastAPI",
-  "AWS",
-  "Azure",
-];
+import { Tech } from "./tech-icon";
 
 export default function Toolkit() {
-  const total = skillGroups.reduce((n, g) => n + g.skills.length, 0);
-
   return (
-    <section id="toolkit" className="py-20 md:py-24">
+    <section id="toolkit" className="relative py-20 md:py-28">
       <div className="container">
         <SectionHead
-          index="05"
+          index="04"
           label="Toolkit"
-          title={"Skills\n*& tools.*"}
-          aside={`${total} tools across AI, data, ML, cloud and product, grouped by the problems they solve.`}
+          title={"What’s on\n*the bench.*"}
+          aside="The tools I reach for, grouped by the kind of work. Hover one to see its colours."
         />
-
-        <div className="mt-16 grid gap-x-8 sm:grid-cols-2 lg:grid-cols-4">
+        <div className="mt-14 border-t border-rule">
           {skillGroups.map((g, i) => (
-            <Reveal key={g.title} delay={(i % 4) * 0.06} className="border-t border-rule pb-10 pt-5">
-              <div className="flex items-baseline justify-between">
-                <h3 className="font-display text-xl font-normal tracking-tight text-ink">{g.title}</h3>
-                <span className="font-mono text-[10px] text-ink-3">{String(g.skills.length).padStart(2, "0")}</span>
+            <Reveal key={g.title} delay={Math.min(i * 0.04, 0.2)} y={12}>
+              <div className="grid gap-3 border-b border-rule py-6 md:grid-cols-12 md:gap-8">
+                <div className="md:col-span-4">
+                  <p className="font-display text-[22px] leading-tight text-ink">{g.title}</p>
+                  <p className="mt-1 text-[14px] text-ink-3">{g.blurb}</p>
+                </div>
+                <ul className="flex flex-wrap gap-2 md:col-span-8 md:pt-1">
+                  {g.skills.map((s) => (
+                    <li key={s} className="group rounded-full border border-rule px-3 py-1.5 text-[13.5px] text-ink-2 transition-colors duration-500 hover:border-ink-3 hover:text-ink">
+                      <Tech name={s} iconClassName="h-3.5 w-3.5" />
+                    </li>
+                  ))}
+                </ul>
               </div>
-              <p className="mt-1.5 text-[13px] leading-snug text-ink-3">{g.blurb}</p>
-              <ul className="mt-5 space-y-1">
-                {g.skills.map((s) => (
-                  <li key={s} className="group flex items-baseline text-[15px] text-ink-2 transition-colors hover:text-ink">
-                    <span className="h-px w-0 self-center bg-pine transition-all duration-500 ease-out group-hover:mr-2 group-hover:w-3" />
-                    {s}
-                  </li>
-                ))}
-              </ul>
             </Reveal>
-          ))}
-        </div>
-      </div>
-
-      <div className="mt-16 overflow-hidden border-y border-rule py-6" aria-hidden>
-        <div className="animate-marquee flex w-max" style={{ ["--marquee-duration" as string]: "70s" }}>
-          {[0, 1].map((k) => (
-            <div key={k} className="flex shrink-0 items-center">
-              {marqueeWords.map((w, i) => (
-                <span key={w} className="flex items-center">
-                  <span
-                    className={
-                      i % 2 ? "hl px-8 text-6xl text-pine md:text-8xl" : "display px-8 text-6xl text-ink md:text-8xl"
-                    }
-                  >
-                    {w}
-                  </span>
-                  <span className="text-2xl text-ink-3">✳</span>
-                </span>
-              ))}
-            </div>
           ))}
         </div>
       </div>

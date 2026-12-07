@@ -34,7 +34,7 @@ export function Reveal({
 
 /**
  * Splits text into words that slide up from behind a mask, like type being set.
- * Wrap a word in *asterisks* to set it in italic pine.
+ * Wrap a word in *asterisks* to set it in the clay italic accent.
  */
 export function SplitReveal({
   text,
@@ -77,7 +77,7 @@ export function SplitReveal({
               return (
                 <span key={wi} className="-mr-[0.1em] inline-block overflow-hidden pb-[0.12em] pr-[0.1em] align-top [margin-bottom:-0.12em]">
                   <motion.span
-                    className={cn("inline-block", accent && "hl text-pine")}
+                    className={cn("inline-block", accent && "hl")}
                     variants={{ hidden: { y: "110%" }, show: { y: "0%" } }}
                     transition={{ duration: 1.1, delay: delay + i * stagger, ease }}
                   >
@@ -94,7 +94,7 @@ export function SplitReveal({
   );
 }
 
-/** Section opener: a numbered marginal label beside a large serif heading. */
+/** Section opener: a small numbered label above a large serif heading. */
 export function SectionHead({
   index,
   label,
@@ -109,32 +109,35 @@ export function SectionHead({
   className?: string;
 }) {
   return (
-    <div className={cn("grid gap-6 border-t border-rule pt-6 md:grid-cols-12 md:gap-8", className)}>
-      <div className="flex gap-6 md:col-span-3 md:flex-col md:gap-3">
-        <span className="label text-pine">{index} /</span>
-        <span className="label">{label}</span>
+    <div className={cn("grid gap-8 border-t border-rule pt-6 md:grid-cols-12 md:items-end md:gap-8", className)}>
+      <div className="md:col-span-8">
+        <Reveal y={10}>
+          <p className="label flex items-center gap-3">
+            <span className="text-clay">{index}</span>
+            <span className="h-px w-8 bg-rule" />
+            {label}
+          </p>
+        </Reveal>
+        <SplitReveal text={title} className="display mt-6 text-[clamp(2.8rem,6.6vw,6.2rem)] leading-[0.95] text-ink" />
       </div>
-      <div className="md:col-span-9">
-        <SplitReveal text={title} className="display text-[clamp(2.6rem,6.4vw,6rem)] leading-[0.95] text-ink" />
-        {aside && (
-          <Reveal delay={0.2} className="mt-6 max-w-xl text-lg leading-relaxed text-ink-2">
-            {aside}
-          </Reveal>
-        )}
-      </div>
+      {aside && (
+        <Reveal delay={0.2} className="max-w-md text-[16px] leading-relaxed text-ink-2 md:col-span-4 md:pb-3">
+          {aside}
+        </Reveal>
+      )}
     </div>
   );
 }
 
 const METRIC = /(~?\$?\d[\d,.]*(?:%|\+|K\+?|M\+?|×|x(?=\s))|~\d[\d,.]*|under (?:\d+ (?:seconds|minutes)|an hour))/g;
 
-/** Sets numeric results in prose (~35%, 2M+, under 30 seconds…) in pine so they can be scanned. */
+/** Sets numeric results in prose (~35%, 2M+, under 30 seconds…) in ochre so they can be scanned. */
 export function Metrics({ text }: { text: string }) {
   return (
     <>
       {text.split(METRIC).map((part, i) =>
         i % 2 === 1 ? (
-          <span key={i} className="whitespace-nowrap font-medium text-pine">
+          <span key={i} className="whitespace-nowrap font-medium text-ochre">
             {part}
           </span>
         ) : (

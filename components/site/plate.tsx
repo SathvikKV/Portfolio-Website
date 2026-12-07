@@ -89,8 +89,8 @@ export function Plate({
               key={i}
               d={p.d}
               fill="none"
-              stroke={p.index ? "#1F5A43" : "#141614"}
-              strokeOpacity={p.index ? 0.75 : 0.22}
+              stroke={p.index ? "#D66A3E" : "#EFE6D6"}
+              strokeOpacity={p.index ? 0.7 : 0.16}
               strokeWidth={p.index ? 1.3 : 0.8}
               vectorEffect="non-scaling-stroke"
               className="transition-[stroke-opacity] duration-700"

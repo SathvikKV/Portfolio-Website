@@ -27,6 +27,10 @@ export interface Project {
     /** Short headline result shown on cards. */
     metric?: string;
     gallery?: string[];
+    /** Short muted loop (mp4/webm under /public/video) played in the reel. */
+    video?: string;
+    /** Position in the reel; projects without one are listed under More work. */
+    reel?: number;
     tags: string[];
     demoUrl?: string;
     githubUrl?: string;
@@ -48,6 +52,7 @@ export const projects: Project[] = [
         id: 21,
         title: "Sanq.ai",
         slug: "sanq-ai",
+        reel: 1,
         domain: "ai",
         metric: "Founder · live pilot",
         description: "Founded and built a multi tenant restaurant inventory management platform used by a live pilot restaurant; the platform uses AI to read photos of invoices and menus, automatically match items to inventory, and flag anything it is not confident about instead of guessing.",
@@ -67,7 +72,15 @@ export const projects: Project[] = [
             { category: "Backend", technologies: ["FastAPI", "Supabase", "PostgreSQL"] },
             { category: "AI & Storage", technologies: ["Google Gemini", "AWS S3"] }
         ],
-        image: "/gradient-placeholder.svg",
+        image: "/img/projects/sanq/cover.jpg",
+        gallery: [
+            "/img/projects/sanq/cover.jpg",
+            "/img/projects/sanq/site-hero.jpg",
+            "/img/projects/sanq/site-chain.jpg",
+            "/img/projects/sanq/site-purchase.jpg",
+            "/img/projects/sanq/site-dashboard.jpg",
+        ],
+        demoUrl: "https://sanq.ai",
         category: "information-systems",
         tags: ["FastAPI", "Supabase", "PostgreSQL", "Expo React Native"],
         featured: true,
@@ -76,6 +89,7 @@ export const projects: Project[] = [
         id: 22,
         title: "CitadelTwin",
         slug: "citadel-twin",
+        reel: 4,
         domain: "ml",
         metric: "0.89 F1 wall detection",
         description: "Built a platform that converts 2D architectural blueprints into interactive 3D building models in seconds instead of hours; the underlying pipeline detects floors and rooms, labels them correctly, and validates that the layout makes physical sense, reaching 89% accuracy on wall detection.",
@@ -95,7 +109,7 @@ export const projects: Project[] = [
             { category: "Backend", technologies: ["FastAPI", "HuggingFace Spaces"] },
             { category: "Computer Vision", technologies: ["YOLO", "EasyOCR", "trimesh"] }
         ],
-        image: "/gradient-placeholder.svg",
+        image: "/img/projects/citadel-twin.png",
         category: "information-systems",
         tags: ["React", "TypeScript", "FastAPI", "YOLO", "EasyOCR", "trimesh"],
         featured: true,
@@ -104,6 +118,7 @@ export const projects: Project[] = [
         id: 1,
         title: "NutriGuard AI",
         slug: "nutriguard-ai",
+        reel: 8,
         domain: "ai",
         metric: "OCR → GPT-4 → RAG",
         description:
@@ -135,6 +150,7 @@ export const projects: Project[] = [
         id: 19,
         title: "TxSentry",
         slug: "txsentry",
+        reel: 2,
         domain: "ml",
         metric: "0.994 PR-AUC · 10M+ txns",
         description: "Real-Time Fraud Detection & Autonomous Investigation System. Built a large-scale fraud detection platform processing 10M+ financial transactions using a hybrid ML and agentic architecture.",
@@ -165,6 +181,7 @@ export const projects: Project[] = [
         id: 16,
         title: "NimbusBill",
         slug: "nimbusbill",
+        reel: 6,
         domain: "data",
         metric: "Idempotent SCD2 billing",
         description:
@@ -197,6 +214,7 @@ export const projects: Project[] = [
         id: 20,
         title: "PitWall Live",
         slug: "pitwall-live",
+        reel: 3,
         domain: "ai",
         metric: "Real-time voice agent",
         description: "AI-Powered F1 Race Strategy Assistant. Developed a real-time AI-powered race engineer dashboard that enables multimodal interaction with live Formula 1 telemetry data.",
@@ -226,6 +244,7 @@ export const projects: Project[] = [
         id: 15,
         title: "MovieMeter",
         slug: "moviemeter",
+        reel: 7,
         domain: "data",
         metric: "Medallion + LightGBM",
         description:
@@ -257,6 +276,7 @@ export const projects: Project[] = [
         id: 12,
         title: "Realtime Copilot",
         slug: "realtime-copilot",
+        reel: 5,
         domain: "ai",
         metric: "Live screen + audio context",
         description:
@@ -316,7 +336,7 @@ export const projects: Project[] = [
             { category: "Backend", technologies: ["FastAPI", "PostgreSQL", "SQLAlchemy"] },
             { category: "Infrastructure", technologies: ["Docker", "Celery", "MinIO"] },
         ],
-        image: "/gradient-placeholder.svg",
+        image: "/img/projects/resin-lims.png",
         category: "information-systems",
         tags: ["FastAPI", "Next.js", "PostgreSQL", "Docker", "Celery"],
         featured: true,
@@ -325,6 +345,7 @@ export const projects: Project[] = [
         id: 14,
         title: "CAD AI",
         slug: "cad-ai",
+        reel: 9,
         domain: "ai",
         metric: "Text → 3D CAD",
         description:
@@ -456,6 +477,7 @@ export const projects: Project[] = [
         id: 3,
         title: "FinSight",
         slug: "finsight",
+        reel: 10,
         domain: "ai",
         metric: "Cited answers on SEC filings",
         description:
@@ -570,7 +592,7 @@ export const projects: Project[] = [
             { category: "Database", technologies: ["Snowflake", "S3"] },
             { category: "App", technologies: ["FastAPI", "Streamlit"] },
         ],
-        image: "/gradient-placeholder.svg",
+        image: "/img/projects/data-ingestion.png",
         category: "information-systems",
         tags: ["Python", "Airflow", "FastAPI", "Snowflake"],
         githubUrl: "https://github.com/BigDataIA-Fall2024-TeamB8/Assignment-2",

@@ -22,6 +22,7 @@ export default function SmoothScroll() {
       wheelMultiplier: 1,
       anchors: { offset: -72 },
     });
+    window.dispatchEvent(new Event("lenis:ready"));
     return () => {
       instance?.destroy();
       instance = null;

@@ -1,5 +1,6 @@
 "use client";
 
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion, useMotionValueEvent, useScroll } from "framer-motion";
@@ -10,9 +11,9 @@ import { ease } from "./reveal";
 import { getLenis } from "./smooth-scroll";
 
 export const sections = [
-  { id: "work", label: "Work" },
+  { id: "reel", label: "The reel" },
+  { id: "more", label: "More work" },
   { id: "experience", label: "Experience" },
-  { id: "notebooks", label: "Notebooks" },
   { id: "toolkit", label: "Toolkit" },
   { id: "contact", label: "Contact" },
 ];
@@ -26,7 +27,7 @@ export function BostonTime({ className }: { className?: string }) {
     const id = setInterval(tick, 15_000);
     return () => clearInterval(id);
   }, []);
-  return <span className={cn("tabular-nums", className)}>Boston {time ?? "—"}</span>;
+  return <span className={cn("tabular-nums", className)}>Boston {time ?? "–"}</span>;
 }
 
 export default function Header() {
@@ -58,44 +59,44 @@ export default function Header() {
       <motion.header
         className={cn(
           "fixed inset-x-0 top-0 z-50 transition-colors duration-500",
-          scrolled && !open ? "border-b border-rule bg-paper/85 backdrop-blur-md" : "border-b border-transparent",
+          scrolled && !open ? "border-b border-rule bg-paper/75 backdrop-blur-md" : "border-b border-transparent",
         )}
         animate={{ y: hidden && !open ? "-100%" : "0%" }}
         transition={{ duration: 0.7, ease }}
       >
         <div className="container flex h-16 items-center justify-between gap-6">
           <Link href="/" className="group flex items-center gap-3" onClick={() => setOpen(false)}>
-            <span className="flex h-8 w-8 items-center justify-center bg-ink font-display text-[12px] font-bold tracking-tight text-paper transition-colors duration-500 group-hover:bg-pine">
-              SV
+            <span className="relative h-9 w-9 overflow-hidden rounded-full ring-1 ring-rule transition duration-500 group-hover:ring-clay">
+              <Image src={profile.photo} alt="" fill sizes="36px" className="object-cover object-[50%_30%]" />
             </span>
             <span className="leading-none">
-              <span className="block font-display text-[15px] font-semibold tracking-tight text-ink">{profile.name}</span>
-              <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">AI · Data Engineer</span>
+              <span className="block font-display text-[17px] tracking-tight text-ink">{profile.name}</span>
+              <span className="mt-1 block font-mono text-[10px] uppercase tracking-[0.12em] text-ink-3">Software · AI · Data</span>
             </span>
           </Link>
 
           <nav className="hidden items-center gap-7 md:flex" aria-label="Primary">
-            {sections.map((s, i) => (
-              <a
-                key={s.id}
-                href={href(s.id)}
-                className="group flex items-baseline gap-1.5 text-[14px] text-ink-2 transition-colors hover:text-ink"
-              >
-                <span className="font-mono text-[10px] text-ink-3">0{i + 1}</span>
+            {sections.slice(0, -1).map((s) => (
+              <a key={s.id} href={href(s.id)} className="text-[14px] text-ink-2 transition-colors hover:text-ink">
                 <span className="link-draw">{s.label}</span>
               </a>
             ))}
           </nav>
 
           <div className="flex items-center gap-5">
-            <BostonTime className="label hidden lg:inline" />
             <a
               href={profile.resume}
               target="_blank"
               rel="noopener noreferrer"
-              className="hidden rounded-full border border-ink px-4 py-1.5 text-[13px] text-ink transition-colors duration-300 hover:bg-ink hover:text-paper sm:inline-block"
+              className="hidden text-[14px] text-ink-2 transition-colors hover:text-ink lg:inline"
             >
-              Résumé
+              <span className="link-draw">Résumé</span>
+            </a>
+            <a
+              href={href("contact")}
+              className="hidden rounded-full bg-ink px-4 py-1.5 text-[13.5px] text-paper transition-colors duration-300 hover:bg-clay hover:text-ink sm:inline-block"
+            >
+              Say hello
             </a>
             <button
               className="text-[14px] text-ink md:hidden"

@@ -13,6 +13,12 @@ export const profile = {
   linkedin: "https://www.linkedin.com/in/sathvik-vadavatha/",
   resume: "/resume/resume.pdf",
   photo: "/img/profile/profile.jpg",
+  // The "now" line in the intro.
+  now: [
+    { k: "Day job", v: "Underwriting agents at Stratafi" },
+    { k: "Building", v: "Sanq.ai, inventory AI for restaurants" },
+    { k: "Based", v: "Boston, MA" },
+  ],
   roles: ["agentic AI systems", "real-time data platforms", "ML pipelines", "production software"],
   tagline:
     "I engineer AI systems and the data platforms underneath them, from streaming pipelines and feature stores to agentic workflows running in production.",
@@ -20,10 +26,10 @@ export const profile = {
 };
 
 export const heroStats = [
-  { value: 2, suffix: "M+", label: "loyalty members served by pipelines I built" },
-  { value: 10, suffix: "M+", label: "transactions processed by TxSentry" },
-  { value: 70, suffix: "%", label: "fewer pipeline failures after re-architecture", prefix: "~" },
-  { value: 20, suffix: "+", label: "AI, data & engineering projects shipped" },
+  { value: 30, suffix: "s", label: "per equipment lookup at Stratafi, down from ~45 minutes", prefix: "<" },
+  { value: 20, suffix: "K+", label: "auction lots priced by the valuation engine I built" },
+  { value: 96, suffix: "%", label: "field-level accuracy for my extraction agent, up from ~82%" },
+  { value: 10, suffix: "M+", label: "transactions scored by TxSentry, my fraud agent" },
 ];
 
 export type Capability = { title: string; text: string; icon: "database" | "rocket" | "infra" | "chart" | "cpu" | "spark" };
@@ -37,7 +43,7 @@ export const capabilities: Capability[] = [
   {
     icon: "database",
     title: "Data Engineering",
-    text: "Built production data pipelines on Databricks, Snowflake, and Kafka processing real time and batch data at scale, from legacy PLM systems to travel and fintech platforms.",
+    text: "Built production data pipelines on Databricks, Snowflake, and Kafka processing real time and batch data at scale, from legacy PLM systems to fintech platforms.",
   },
   {
     icon: "cpu",
@@ -69,6 +75,8 @@ export interface Experience {
   period: string;
   /** One line on what the role was, shown before the row is opened. */
   summary: string;
+  /** Headline result for the experience table. */
+  statline: string;
   stack: string[];
   responsibilities: string[];
   earlier?: boolean;
@@ -77,67 +85,55 @@ export interface Experience {
 export const experiences: Experience[] = [
   {
     company: "Stratafi",
+    statline: "~45 min → under 30 s per listing",
     position: "Software and AI Engineer",
     location: "Boston, MA",
-    period: "May 2026 – Present",
-    summary: "Agentic AI for equipment-finance underwriting: browser agents that read auction listings and a credit engine wired to Plaid and Enigma.",
-    stack: ["Agentic AI", "Browser Agents", "Postgres", "Plaid", "Enigma"],
+    period: "Jan 2026 – Present",
+    summary: "AI agents for equipment-finance underwriting: listing extraction across 7 auction providers, an in-house valuation engine and an automated credit engine.",
+    stack: ["LangGraph", "Anthropic SDK", "Agent Evaluation", "Plaid", "Ocrolus"],
     responsibilities: [
-      "Built agentic AI systems supporting Stratafi's equipment financing underwriting platform, automating equipment identification and data enrichment to speed up credit decisioning, cutting manual equipment review time by ~35% for loan officers evaluating equipment backed loans.",
-      "Developed an AI driven agent browser that autonomously navigates auction and marketplace sites to extract structured equipment data (make, model, specs, images, price) from a listing URL or lot number, reducing per listing data entry time from ~10 minutes to under 30 seconds.",
-      "Integrated Plaid for real time bank account and cash flow verification and Enigma for business bankruptcy and risk checks into Stratafi's credit engine, cutting borrower risk assessment turnaround time by ~40% within the underwriting pipeline.",
-      "Extended Postgres schemas mapping independently sourced equipment market data onto Stratafi's existing classification taxonomy across 80+ categories and 100K+ models, enabling scalable comparison against third party valuation benchmarks.",
-    ],
-  },
-  {
-    company: "Arrivia Inc",
-    position: "Data & AI Engineer (Contract)",
-    location: "Boston, MA",
-    period: "Jan 2026 – May 2026",
-    summary: "Unified 5+ travel data sources on Azure Databricks to power an agentic recommendation platform for 2M+ loyalty members.",
-    stack: ["Azure Databricks", "Azure Data Lake", "Python", "Azure DevOps"],
-    responsibilities: [
-      "Consolidated 5+ third party travel platforms across booking, rewards, and behavioral data into a unified Azure Data Lake supporting an agentic travel recommendation platform for 2M+ loyalty members, eliminating data silos and enabling real time agent reasoning.",
-      "Engineered real time data ingestion and feature services on Azure Databricks feeding the recommendation platform, improving recommendation relevance for product and marketing teams.",
-      "Designed event driven workflows transforming loyalty and transaction patterns into structured ML feature sets, cutting feature preparation time by ~40% for downstream recommendation and targeting models.",
-      "Optimized distributed Python services through parallelism tuning and memory configuration, reducing pipeline execution time by ~30% and improving feature freshness for 10K+ daily active users.",
-      "Automated CI/CD pipelines on Azure DevOps for deployment of data services and notebooks across dev and production, cutting manual deployment time by ~50%.",
+      "Replaced manual equipment lookups with an AI agent built on LangGraph and the Anthropic SDK that reasons through each listing and calls tools to fetch, parse and validate structured data (make, model, year, hours, condition, price) across 7 auction providers, cutting each lookup from ~45 minutes to under 30 seconds and now processing 300+ listings a week.",
+      "Built an in house market research engine that values equipment from comparable auction sales across three sources, adjusting for usage and age, and has priced 20,000+ auction lots so underwriting no longer waits on a paid valuation vendor for ~85% of incoming equipment.",
+      "Took ownership of the applicant flow mid project, from first screen through checkout and authentication, and automated the 6 steps that follow checkout, so applications move straight to processing instead of waiting on manual handoffs between teams.",
+      "Integrated Plaid and Ocrolus into the credit engine to pull bank balances and analyze bank statements automatically, replacing 1 to 2 days of document chasing with a borrower risk picture ready in minutes.",
+      "Designed an evaluation suite for the extraction agent that scores every field against a 500+ listing labeled set on each change, catching regressions before release and lifting field level accuracy from ~82% to 96%.",
     ],
   },
   {
     company: "Triple Ring Technologies",
+    statline: "3 to 4 days → under 1 hr env setup",
     logo: "/img/projects/triple-ring.jpeg",
     position: "ML Engineer Intern",
     location: "Boston, MA",
     period: "Jun 2025 – Sep 2025",
-    summary: "Built an AWS ML platform from scratch for FDA-regulated medical devices: Terraform, SageMaker, Step Functions, MLflow.",
-    stack: ["AWS SageMaker", "Terraform", "Step Functions", "MLflow", "Glue"],
+    summary: "ML platform and models for FDA-regulated medical device software: Terraform, Step Functions, Random Forest and U-Net.",
+    stack: ["AWS SageMaker", "Terraform", "Step Functions", "PyTorch", "MLflow"],
     responsibilities: [
-      "Established a new ML platform from the ground up on AWS using Terraform and Step Functions for FDA regulated medical device software, provisioning compliant dev/staging/prod environments from scratch and reducing setup time from days to under an hour.",
-      "Delivered end to end SageMaker training and inference pipelines for Random Forest and U-Net CNN models with MLflow tracking across 3 model versions, cutting deployment time by ~60% versus manual processes.",
-      "Orchestrated model workflows on AWS Step Functions across 6 pipeline stages, eliminating manual handoffs and ensuring full traceability for FDA audit submissions.",
-      "Constructed a scalable data registry on AWS Glue and S3 organizing medical data across raw, curated, and feature layers, cutting ML engineer discovery time by ~50% and ensuring versioned inputs across all runs.",
-      "Configured SageMaker model monitoring to track inference performance and data drift across deployed models, catching degradation before it reached clinical workflows.",
+      "Codified the team’s AWS environment setup for FDA regulated medical device software in Terraform and Step Functions, so a compliant dev, staging or prod environment took under an hour instead of 3 to 4 days.",
+      "Trained Random Forest models on 1,200+ hours of medical sensor data from 60+ patients, correctly identifying patient activity 92% of the time and estimating exertion within 10% of clinical measurements.",
+      "Developed U-Net CNN models on 8,000+ medical images that outlined target regions with 88% agreement to expert annotations, turning a manual review that took minutes per image into a few seconds.",
+      "Made every model run reproducible for FDA audits by orchestrating a 6 stage training and deployment workflow on a versioned AWS data registry, which also cut deployment time by ~60% and halved the time spent finding the right data.",
     ],
   },
   {
     company: "ITC Infotech USA",
+    statline: "8+ hr → under 5 min data latency",
     logo: "/img/projects/itcinfotech.png",
     position: "Data Engineer",
     location: "Frederick, MD",
-    period: "Apr 2022 – Dec 2023",
-    summary: "Real-time and batch pipelines moving Baker Hughes product data from Windchill into Snowflake, with ~70% fewer failures.",
-    stack: ["PySpark", "Databricks", "Delta Lake", "Kafka", "Snowflake", "Airflow"],
+    period: "Jan 2022 – Dec 2023",
+    summary: "The data integration layer for a manufacturing client’s two-year platform modernization: Python services, Kafka streaming, Snowflake and dbt.",
+    stack: ["Python", "Kafka", "Snowflake", "dbt", "Airflow"],
     responsibilities: [
-      "Refactored Python and PySpark services extracting product and engineering change data from Baker Hughes' legacy PLM system (Windchill) across 6 product domains, increasing daily throughput from ~1,500 unreliable records to 3,000-5,000 stable records in Snowflake.",
-      "Re-architected batch processing onto Databricks with Delta Lake, introducing incremental ingestion and audit ready versioning and reducing pipeline failure rate by ~70%.",
-      "Streamlined event driven Kafka and PySpark Structured Streaming services capturing real time product change events from Windchill, reducing data latency from 8+ hours to under 5 minutes for engineering and operations teams.",
-      "Standardized Snowflake schemas across raw, curated, and reporting tiers covering 10+ analytical tables, unifying KPIs for product lifecycle and revision history consumed by engineering and supply chain teams.",
-      "Enforced schema contracts via Airflow based validation logic before warehouse loads, diagnosing and resolving 40+ production failures and cutting recurring incidents by ~65% over 6 months.",
+      "Engineered the data integration layer for a manufacturing client’s two year platform modernization, writing Python services that sync product design data from their engineering system over REST and SOAP APIs and raising daily throughput from ~1,500 records with frequent failures to 3,000 to 5,000 complete records.",
+      "Modeled a Snowflake warehouse with dbt that turned raw engineering data into clean, reporting ready tables, giving engineering and supply chain teams a single source of truth across 10+ reports instead of reconciling spreadsheets by hand.",
+      "Moved product design updates from overnight batch jobs to real time Kafka streaming, cutting the time for changes to reach downstream teams from 8+ hours to under 5 minutes so parts were always ordered against the latest design.",
+      "Kept the platform reliable with Airflow orchestration, automated data quality checks and alerting, resolving 40+ production incidents and reducing pipeline failures by ~70%.",
     ],
   },
   {
     company: "ITC Ltd · PSPD",
+    statline: "12% less downtime",
     logo: "/img/projects/itcpspd.png",
     position: "Engineering Intern",
     location: "Hyderabad, India",
@@ -153,6 +149,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Dassault Systèmes",
+    statline: "6-DOF robot cell twin",
     logo: "/img/projects/dsystems.jpeg",
     position: "Industry Process Consultant Intern",
     location: "India",
@@ -169,6 +166,7 @@ export const experiences: Experience[] = [
   },
   {
     company: "Universal Robots A/S",
+    statline: "80% station automation",
     logo: "/img/projects/ur.png",
     position: "Engineering Intern",
     location: "India",
@@ -186,7 +184,9 @@ export const experiences: Experience[] = [
 
 export const education = [
   {
-    degree: "M.S. Information Systems",
+    degree: "M.S. Computer Information Systems",
+    short: "Northeastern",
+    degreeShort: "M.S. Info Sys ’25",
     focus: "Data Analytics & Engineering",
     institution: "Northeastern University",
     logo: "/img/projects/neu.png",
@@ -206,6 +206,8 @@ export const education = [
   },
   {
     degree: "B.S. Mechanical Engineering",
+    short: "Illinois",
+    degreeShort: "B.S. Mech Eng ’22",
     focus: "Product Design & Robotics",
     institution: "University of Illinois Urbana-Champaign",
     logo: "/img/projects/uiuc.png",
